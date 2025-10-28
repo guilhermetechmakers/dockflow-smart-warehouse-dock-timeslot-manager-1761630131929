@@ -1,0 +1,12 @@
+export default function LoginPage() {
+  return (
+    <div className="min-h-screen bg-background flex items-center justify-center p-6">
+      <div className="w-full max-w-md">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-foreground mb-2">LoginPage</h1>
+          <p className="text-muted-foreground">This page is under construction.</p>
+        </div>
+      </div>
+    </div>
+  );
+}

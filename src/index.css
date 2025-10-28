@@ -1,68 +1,197 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+/* Import Inter font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  display: flex;
-  place-items: center;
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
+/* DockFlow Design System with CSS Custom Properties */
+@layer base {
   :root {
-    color: #213547;
-    background-color: #ffffff;
+    /* DockFlow Color Palette - RGB format for Tailwind */
+    --background: 255 255 255; /* White */
+    --foreground: 34 34 34; /* Dark Gray #222222 */
+    
+    --primary: 255 76 76; /* Bright Coral Red #FF4C4C */
+    --primary-foreground: 255 255 255; /* White */
+    
+    --secondary: 246 246 248; /* Medium Gray #F6F6F8 */
+    --secondary-foreground: 34 34 34; /* Dark Gray */
+    
+    --card: 255 255 255; /* White */
+    --card-foreground: 34 34 34; /* Dark Gray */
+    
+    --border: 233 234 237; /* Light Gray #E9EAED */
+    --input: 233 234 237; /* Light Gray */
+    --ring: 255 76 76; /* Coral Red */
+    
+    /* Additional DockFlow colors */
+    --muted: 136 136 136; /* Secondary Gray #888888 */
+    --muted-foreground: 136 136 136; /* Secondary Gray */
+    
+    --accent: 246 246 248; /* Medium Gray */
+    --accent-foreground: 34 34 34; /* Dark Gray */
+    
+    --destructive: 220 38 38; /* Red for errors */
+    --destructive-foreground: 255 255 255; /* White */
+    
+    --success: 34 197 94; /* Green for success */
+    --success-foreground: 255 255 255; /* White */
+    
+    --warning: 245 158 11; /* Orange for warnings */
+    --warning-foreground: 255 255 255; /* White */
+    
+    /* Design system tokens */
+    --radius: 1rem; /* 16px border radius */
   }
-  a:hover {
-    color: #747bff;
+
+  .dark {
+    --background: 15 15 15; /* Dark background */
+    --foreground: 250 250 250; /* Light text */
+    
+    --primary: 255 76 76; /* Keep coral red in dark mode */
+    --primary-foreground: 255 255 255; /* White */
+    
+    --secondary: 30 30 30; /* Dark secondary */
+    --secondary-foreground: 250 250 250; /* Light text */
+    
+    --card: 20 20 20; /* Dark card */
+    --card-foreground: 250 250 250; /* Light text */
+    
+    --border: 40 40 40; /* Dark border */
+    --input: 40 40 40; /* Dark input */
+    --ring: 255 76 76; /* Coral red ring */
+    
+    --muted: 100 100 100; /* Muted in dark */
+    --muted-foreground: 100 100 100; /* Muted in dark */
+    
+    --accent: 30 30 30; /* Dark accent */
+    --accent-foreground: 250 250 250; /* Light text */
   }
-  button {
-    background-color: #f9f9f9;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Typography hierarchy */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-foreground;
+    line-height: 1.25;
+  }
+  
+  h1 {
+    @apply text-5xl;
+  }
+  
+  h2 {
+    @apply text-4xl;
+  }
+  
+  h3 {
+    @apply text-3xl;
+  }
+  
+  h4 {
+    @apply text-2xl;
+  }
+  
+  h5 {
+    @apply text-xl;
+  }
+  
+  h6 {
+    @apply text-lg;
+  }
+  
+  p {
+    @apply text-base text-foreground;
+    line-height: 1.625;
+  }
+  
+  /* Focus styles for accessibility */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  
+  /* Selection styles */
+  ::selection {
+    @apply bg-primary/20 text-primary-foreground;
+  }
+}
+
+@layer components {
+  /* DockFlow specific component styles */
+  .dockflow-card {
+    @apply bg-card text-card-foreground rounded-2xl shadow-dockflow border border-border;
+  }
+  
+  .dockflow-card-hover {
+    @apply hover:shadow-dockflow-lg hover:bg-card/95 transition-all duration-200;
+  }
+  
+  .dockflow-button-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 focus:ring-2 focus:ring-primary focus:ring-offset-2;
+  }
+  
+  .dockflow-button-secondary {
+    @apply bg-secondary text-secondary-foreground hover:bg-secondary/80 focus:ring-2 focus:ring-secondary focus:ring-offset-2;
+  }
+  
+  .dockflow-input {
+    @apply bg-input border-border focus:ring-2 focus:ring-ring focus:border-ring;
+  }
+  
+  .dockflow-sidebar-item {
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-lg transition-colors;
+  }
+  
+  .dockflow-sidebar-item-active {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .dockflow-sidebar-item-inactive {
+    @apply text-gray-500 hover:text-foreground hover:bg-secondary;
+  }
+}
+
+/* Smooth scrolling */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-secondary;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-border rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Print styles */
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
